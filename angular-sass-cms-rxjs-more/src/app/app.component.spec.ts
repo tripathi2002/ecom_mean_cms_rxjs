@@ -20,10 +20,17 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('angular-sass-cms-rxjs-more');
   });
 
-  it('should render title', () => {
+  it('should render the heading', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-sass-cms-rxjs-more');
+    expect(compiled.querySelector('h2')?.textContent?.trim()).toBe('Ram Ram');
+  });
+
+  it('should include a router outlet', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
 });
