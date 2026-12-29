@@ -6,7 +6,7 @@ Early-stage workspace for a MEAN-stack e-commerce site with a CMS, using RxJS fo
 
 - Angular 18 standalone app with SCSS and server-side rendering (`@angular/ssr` + Express `server.ts`)
 - Routes file is empty: no pages or features are implemented yet
-- `full-guid.txt` documents the Git/SSH setup used for this repo
+- Unit tests run with Karma + Jasmine (`npm test`)
 
 ## Tech stack
 
@@ -20,7 +20,6 @@ angular-sass-cms-rxjs-more/
   src/main.ts     # browser bootstrap
   src/main.server.ts
   server.ts       # Express SSR server
-full-guid.txt     # setup notes
 ```
 
 ## Getting started
@@ -29,21 +28,27 @@ full-guid.txt     # setup notes
 cd angular-sass-cms-rxjs-more
 npm install
 npm start                     # ng serve → http://localhost:4200
+npm test                      # unit tests (Karma + Jasmine)
 npm run build
-npm run serve:ssr:angular-sass-cms-rxjs-more   # run SSR build
+npm run serve:ssr:angular-sass-cms-rxjs-more   # run SSR build → http://localhost:4000
 ```
 
 ## Environment variables
 
-None used yet.
+| Variable | Used by | Default | Description |
+| --- | --- | --- | --- |
+| `PORT` | `server.ts` (SSR server) | `4000` | Port the Express SSR server listens on |
+
+Example: `PORT=8080 npm run serve:ssr:angular-sass-cms-rxjs-more`
 
 ## Roadmap
 
 Node.js/Express + MongoDB API, CMS for product content, and storefront pages.
+
 ## Screenshots
 
 _Screenshots coming soon._
 
 ## License
 
-No license file has been added to this repository yet.
+Released under the [MIT License](LICENSE).
